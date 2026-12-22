@@ -29,6 +29,7 @@ int shim_segment(void * h, const char * rgb, int w, int h_px, const char * promp
     sam3_pcs_params p;
     p.text_prompt     = prompt;
     p.score_threshold = threshold;
+    p.nms_threshold   = 0.5f;  // the 0.1 default drops touching objects, e.g. meshed gears
     s.result = sam3_segment_pcs(*s.state, *s.model, p);
     for (auto & d : s.result.detections)
         if (d.mask.data.size() != size_t(w) * h_px) return -1;
