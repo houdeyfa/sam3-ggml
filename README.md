@@ -20,14 +20,31 @@ Running Meta's Segment Anything models typically requires Python, PyTorch, and a
 - **Standard GGUF model format** — every model loads through `gguf_init_from_file`, the same interface as face-detect-ggml, free-splatter.cpp, OpenPCDet-GGML and the rest of the ggml ecosystem
 - **Zero dependencies** beyond [ggml](https://github.com/ggerganov/ggml) and [stb](https://github.com/nothings/stb)
 
+## Web UI (text prompts)
+
+Type what to find ("cat") and get its masks, in the browser:
+
+```bash
+git clone --recursive -b gradio-server https://github.com/houdeyfa/sam3-ggml
+cd sam3-ggml
+./build.sh    # once; needs git, cmake and g++
+pip install gradio pillow numpy pandas huggingface_hub 'jinja2>=3.1.2'
+python3 sam3_server.py    # then open http://127.0.0.1:7860
+```
+
+The first run downloads `sam3-q8_0.gguf` (1.1 GB). To use a copy you already have,
+put it in `models/`. It must come from
+[Asher-1/sam3-gguf](https://huggingface.co/Asher-1/sam3-gguf): SAM 3 GGUFs from other
+providers can use different tensor names and will not load.
+
 ## Quick Start
 
 ```bash
 # Clone
 # 1. switch the ggml submodule to the official ggml-org/ggml @ v0.21.0
 #    (the fork URL in .gitmodules is updated; run `git submodule update --init`)
-git clone --recursive https://github.com/PABannier/sam3.cpp
-cd sam3.cpp
+git clone --recursive -b gradio-server https://github.com/houdeyfa/sam3-ggml
+cd sam3-ggml
 
 # Build (GPU backends are opt-in)
 mkdir build && cd build
@@ -232,8 +249,8 @@ For per-file sizes, use-case guidance and measured GPU latency of every model
 ### Build
 
 ```bash
-git clone --recursive https://github.com/PABannier/sam3.cpp
-cd sam3.cpp
+git clone --recursive -b gradio-server https://github.com/houdeyfa/sam3-ggml
+cd sam3-ggml
 mkdir build && cd build
 cmake ..
 make -j
